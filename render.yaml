@@ -1,0 +1,20 @@
+services:
+  - type: web
+    name: taxsaathi-ai
+    runtime: node
+    plan: starter
+    region: singapore
+    buildCommand: npm ci && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    disk:
+      name: taxsaathi-data
+      mountPath: /var/data
+      sizeGB: 1
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: TAXSAATHI_DATA_KEY
+        generateValue: true
+      - key: TAXSAATHI_DB_PATH
+        value: /var/data/taxsaathi.db

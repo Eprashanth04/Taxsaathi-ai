@@ -1,8 +1,14 @@
 # TaxSaathi AI — India tax platform MVP
 
+[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/Eprashanth04/Taxsaathi-ai)
+
+## Live demo
+
+Deploy this repository with the button above. Render will create the web service and provide its public URL when deployment finishes. The deployment uses a persistent disk for the SQLite database and generates the encryption key automatically. A Render Starter web service is configured so the persistent disk is available; review Render's current pricing before creating it. Do not enter real PAN, Aadhaar, bank or tax data into this prototype.
+
 TaxSaathi AI is a React + Node.js MVP for an Indian tax-planning and assisted return-preparation product. The current build is rules-based and AI-ready; it does not yet call an LLM or extract fields from uploaded tax documents. It demonstrates a versioned tax-rules engine, a personal income tax estimate for resident individuals under the default regime for Tax Year 2026–27, a tax-benefit review checklist, document readiness, consent-controlled financial history, a preparation-summary export and an illustrative GST calculator.
 
-> **Prototype / not production tax software.** Do not enter real PAN, Aadhaar, bank or tax documents into this demo. The app stores local development data in SQLite and includes a sample account. It does not connect to the Income Tax Department, retrieve AIS/26AS/Form 16, upload documents, calculate capital gains, calculate entity-level company/LLP tax, or submit/e-verify returns.
+> **Prototype / not production tax software.** Do not enter real PAN, Aadhaar, bank or tax documents into this demo. The app stores data in SQLite and includes a sample account. It does not connect to the Income Tax Department, retrieve AIS/26AS/Form 16, upload documents, calculate capital gains, calculate entity-level company/LLP tax, or submit/e-verify returns.
 
 ## Run locally
 
@@ -13,9 +19,7 @@ npm install
 npm run dev
 ```
 
-Open <http://localhost:5173>.
-
-The API runs on <http://localhost:4000>. Vite proxies `/api` requests to the API service.
+Vite serves the frontend locally and proxies `/api` requests to the API service.
 
 ### Demo account
 
@@ -45,7 +49,7 @@ TAXSAATHI_DATA_KEY="replace-with-a-long-random-secret-value" npm start
 
 Set a strong, unique `TAXSAATHI_DATA_KEY` of at least 32 characters and store it in a managed secrets service. In production the API refuses to start without this key. The key is used to derive the AES-256-GCM data-at-rest encryption key. `npm start` sets production mode automatically. Back up the database and key separately; losing the key makes encrypted financial profiles and snapshots unreadable.
 
-The production command serves the Vite build from the Express service on port 4000 by default. Set `PORT` and `TAXSAATHI_DB_PATH` as needed.
+The production command serves the Vite build from the Express service on port 4000 by default. Set `PORT` and `TAXSAATHI_DB_PATH` as needed. The Render deployment configuration is in `render.yaml`.
 
 ## What works in this MVP
 
