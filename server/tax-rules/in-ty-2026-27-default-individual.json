@@ -1,0 +1,47 @@
+{
+  "ruleSetId": "IN-TY-2026-27-ITA2025-DEFAULT-INDIVIDUAL-1.0.0",
+  "country": "IN",
+  "taxYear": "2026-27",
+  "law": "Income-tax Act, 2025",
+  "provision": "Section 202 and applicable First Schedule rates",
+  "regime": "default",
+  "effectiveFrom": "2026-04-01",
+  "verifiedAt": "2026-12-17",
+  "currency": "INR",
+  "salaryStandardDeduction": 75000,
+  "rebate": {
+    "residentIndividualOnly": true,
+    "incomeThreshold": 1200000,
+    "maximumAmount": 60000,
+    "marginalRelief": true,
+    "marginalReliefMethod": "Tax after rebate/marginal relief cannot exceed income above the rebate threshold for eligible ordinary slab-rate income."
+  },
+  "cessRate": 0.04,
+  "surchargeThreshold": 5000000,
+  "slabs": [
+    { "upTo": 400000, "rate": 0 },
+    { "upTo": 800000, "rate": 0.05 },
+    { "upTo": 1200000, "rate": 0.10 },
+    { "upTo": 1600000, "rate": 0.15 },
+    { "upTo": 2000000, "rate": 0.20 },
+    { "upTo": 2400000, "rate": 0.25 },
+    { "upTo": null, "rate": 0.30 }
+  ],
+  "limitations": [
+    "This rule set models ordinary slab-rate income for a resident individual under the default regime.",
+    "Special-rate income such as capital gains, lottery income and other special-rate categories is not calculated by this MVP.",
+    "Surcharge, surcharge marginal relief, AMT, foreign income, treaty relief, losses, complex business provisions and entity taxation are not calculated by this MVP.",
+    "General deductions are not applied under the default regime; specific statutory exceptions must be reviewed separately.",
+    "The calculation is an estimate, not a return validation or tax opinion."
+  ],
+  "sources": [
+    {
+      "title": "Finance Bill 2026 memorandum — tax rates applicable for tax year 2026-27",
+      "url": "https://www.indiabudget.gov.in/doc/memo.pdf"
+    },
+    {
+      "title": "Income Tax Department — Budget 2026 FAQs, rates, rebate and standard deduction",
+      "url": "https://www.incometaxindia.gov.in/documents/20117/15766092/FAQs-Budget-2026%2BUpdated.pdf"
+    }
+  ]
+}

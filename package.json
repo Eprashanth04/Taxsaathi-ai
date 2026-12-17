@@ -1,0 +1,27 @@
+{
+  "name": "taxsaathi-ai",
+  "version": "0.1.0",
+  "private": true,
+  "description": "India-focused AI-assisted tax planning and return preparation MVP",
+  "type": "module",
+  "engines": { "node": ">=22.5.0" },
+  "scripts": {
+    "dev": "concurrently -k \"npm:dev:server\" \"npm:dev:web\"",
+    "dev:server": "node --watch server/index.js",
+    "dev:web": "vite --host 0.0.0.0",
+    "build": "vite build",
+    "start": "node server/start-production.js",
+    "test": "node --test tests/*.test.js"
+  },
+  "dependencies": {
+    "express": "^5.1.0",
+    "helmet": "^8.1.0",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.7.0",
+    "concurrently": "^9.2.0",
+    "vite": "^6.3.5"
+  }
+}

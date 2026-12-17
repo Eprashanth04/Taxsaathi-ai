@@ -1,0 +1,7 @@
+node_modules/
+dist/
+.env
+server/storage/*.db
+server/storage/*.db-shm
+server/storage/*.db-wal
+.DS_Store
